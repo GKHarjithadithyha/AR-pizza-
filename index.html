@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Pizza AR Viewer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-title">🍕 Pizza AR MVP</div>
+
+    <aside id="control-panel" class="control-panel">
+      <h1>Controls</h1>
+      <p>Single-object AR placement prototype.</p>
+
+      <div class="control-stack">
+        <button id="start-ar-btn" class="primary-button" disabled>Start AR</button>
+        <button id="reposition-btn" class="secondary-button" disabled>Reposition Mode: Off</button>
+        <button id="place-now-btn" class="primary-button" disabled>Place Now</button>
+        <button id="reset-btn" class="secondary-button" disabled>Reset Placement</button>
+        <button id="exit-ar-btn" class="secondary-button" disabled>Exit AR</button>
+      </div>
+
+      <div class="status-row">
+        <span class="status-label">Status:</span>
+        <span id="status-indicator" class="status-value">Initializing...</span>
+      </div>
+      <div id="debug-hud" class="debug-hud" aria-live="polite">
+        <div class="debug-row"><span>FPS</span><strong id="debug-fps">0</strong></div>
+        <div class="debug-row"><span>Hit-Test</span><strong id="debug-hit">Idle</strong></div>
+        <div class="debug-row"><span>Anchor</span><strong id="debug-anchor">Unknown</strong></div>
+      </div>
+      <div id="error-msg" class="error-msg hidden"></div>
+    </aside>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
